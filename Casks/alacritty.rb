@@ -1,4 +1,13 @@
 cask "alacritty" do
+  caveats <<~EOS
+    Warning: This version of Alacritty is not signed or notarized
+    with an Apple Developer ID.
+
+    macOS Gatekeeper may block the application from opening because
+    it is not notarized. Only install this application if you trust
+    its source.
+  EOS
+
   version "0.17.0"
   sha256 "ad8d7de35fb38e43184776cac6dfee05ca325caa0b6639a06a55e54e4b026620"
 
