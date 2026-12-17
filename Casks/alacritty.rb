@@ -7,6 +7,10 @@ cask "alacritty" do
   desc "GPU-accelerated terminal emulator"
   homepage "https://github.com/alacritty/alacritty"
 
+  livecheck do
+    skip "Version intentionally pinned"
+  end
+
   depends_on :macos
 
   app "Alacritty.app"
