@@ -77,13 +77,15 @@ jobs:
         if: >-
           !cancelled() && steps.packages-detect.outcome == 'success' && steps.packages-detect.outputs.testing_casks != ''
         run: |
-          OTHER_CASKS=$(echo "$TESTING_CASKS" | tr ' ' '\n' | grep -vx 'zernoshka/tap/alacritty' | tr '\n' ' ')
-          OTHER_ADDED_CASKS=$(echo "$ADDED_CASKS" | tr ' ' '\n' | grep -vx 'zernoshka/tap/alacritty' | tr '\n' ' ')
+          OTHER_CASKS=$(echo "$TESTING_CASKS" | tr ' ' '\n' | grep -vx 'zernoshka/tap/alacritty' || true)
+          OTHER_ADDED_CASKS=$(echo "$ADDED_CASKS" | tr ' ' '\n' | grep -vx 'zernoshka/tap/alacritty' || true)
 
           if [[ -n "$OTHER_CASKS" || -n "$OTHER_ADDED_CASKS" ]]; then
             brew test-bot --only-casks \
               --testing-casks="$OTHER_CASKS" \
               --added-casks="$OTHER_ADDED_CASKS"
+          else
+            echo "No other casks to test. Skipping."
           fi
         env:
           TESTING_CASKS: ${{ steps.packages-detect.outputs.testing_casks }}
