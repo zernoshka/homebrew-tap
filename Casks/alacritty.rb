@@ -8,7 +8,8 @@ cask "alacritty" do
   homepage "https://github.com/alacritty/alacritty"
 
   livecheck do
-    skip "Version intentionally pinned"
+    url :url
+    strategy :github_latest
   end
 
   depends_on :macos
